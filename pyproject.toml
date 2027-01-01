@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fleet-header-kit"
+version = "1.1.0"
+description = "One shared navigation header across many subdomains and projects, with private-until-ready exclusions."
+readme = "README.md"
+license = { text = "MPL-2.0" }
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["header", "navigation", "subdomain", "fleet", "static-site", "cli"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+
+[project.scripts]
+fleet-header = "fleet_header_kit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["fleet_header_kit*"]
