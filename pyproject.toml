@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fleet-header-kit"
-version = "1.1.0"
+version = "1.2.0"
 description = "One shared navigation header across many subdomains and projects, with private-until-ready exclusions."
 readme = "README.md"
 license = { text = "MPL-2.0" }

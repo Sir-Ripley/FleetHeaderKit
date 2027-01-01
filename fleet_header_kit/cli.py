@@ -14,8 +14,11 @@ from .builder import (
     DEFAULT_BACKGROUND,
     DEFAULT_BRAND,
     DEFAULT_TEXT_COLOR,
+    THEMES,
     ConfigError,
+    apply_theme,
     build_header_js,
+    build_preview_html,
     load_config,
     validate_config,
 )
@@ -132,8 +135,9 @@ def build_parser() -> argparse.ArgumentParser:
         epilog=(
             "Examples:\n"
             "  fleet-header examples/config.example.json -o fleet-header.js\n"
-            "  fleet-header config.json > fleet-header.js\n"
-            "  cat config.json | fleet-header - -o fleet-header.js\n"
+            "  fleet-header config.json --theme slate --preview preview.html\n"
+            "  fleet-header config.json --check -o fleet-header.js\n"
+            "  fleet-header --list-themes\n"
             "  fleet-header --init fleet-header.json\n"
             "  fleet-header --interactive -o fleet-header.js\n"
             "  fleet-header --validate config.json"
@@ -149,7 +153,7 @@ def build_parser() -> argparse.ArgumentParser:
         "-o",
         "--output",
         type=Path,
-        help="Write generated JS (or --init config) to this file using UTF-8 and LF line endings.",
+        help="Write generated JS (or check drift with --check) using UTF-8 and LF line endings.",
     )
     parser.add_argument(
         "--validate",
@@ -157,9 +161,31 @@ def build_parser() -> argparse.ArgumentParser:
         help="Validate the config and print warnings without emitting JavaScript.",
     )
     parser.add_argument(
+        "--check",
+        action="store_true",
+        help="CI drift check: exit 0 if -o file matches generated JS, exit 3 if missing or out of date.",
+    )
+    parser.add_argument(
         "--minify",
         action="store_true",
         help="Emit compact single-line JavaScript.",
+    )
+    parser.add_argument(
+        "--theme",
+        metavar="NAME",
+        help=f"Apply a built-in color theme preset ({', '.join(sorted(THEMES))}).",
+    )
+    parser.add_argument(
+        "--list-themes",
+        action="store_true",
+        help="List built-in theme presets and exit.",
+    )
+    parser.add_argument(
+        "--preview",
+        nargs="?",
+        const="fleet-header-preview.html",
+        metavar="PATH",
+        help="Write a self-contained HTML preview page to PATH (default: fleet-header-preview.html).",
     )
     parser.add_argument(
         "--keep-excluded-links",
